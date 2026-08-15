@@ -23,4 +23,22 @@ class PromedioActivity : AppCompatActivity() {
         val tvResultado = findViewById<TextView>(R.id.tvResultadoPromedio)
         val btnRegresar = findViewById<Button>(R.id.btnRegresarMenu)
     }
+
+    private fun validarNota(editText: EditText): Boolean {
+        val texto = editText.text.toString().trim()
+
+        if (texto.isEmpty()) {
+            editText.error = getString(R.string.error_campo_vacio)
+            return false
+        }
+
+        val nota = texto.toDoubleOrNull()
+
+        if (nota == null || nota < 0 || nota > 10) {
+            editText.error = getString(R.string.error_nota)
+            return false
+        }
+
+        return true
+    }
 }
