@@ -24,8 +24,52 @@ class SalarioActivity : AppCompatActivity() {
         val tvRenta = findViewById<TextView>(R.id.tvRenta)
         val tvSalarioNeto = findViewById<TextView>(R.id.tvSalarioNeto)
 
+        btnCalcularSalario.setOnClickListener {
+
+            val salarioTexto = etSalarioBase.text.toString().trim()
+            val salario = salarioTexto.toDoubleOrNull()
+
+            if (salario == null || salario <= 0) {
+                tvSalarioBruto.text = "Salario inválido"
+                return@setOnClickListener
+            }
+
+            val afp = salario * 0.0725
+            val isss = salario * 0.03
+            val salarioGravable = salario - afp - isss
+            val renta = calcularRenta(salarioGravable)
+            val salarioNeto = salario - afp - isss - renta
+
+            tvSalarioBruto.text = "Salario bruto: $%.2f".format(salario)
+            tvAFP.text = "AFP (7.25%%): $%.2f".format(afp)
+            tvISSS.text = "ISSS (3%%): $%.2f".format(isss)
+            tvRenta.text = "Renta: $%.2f".format(renta)
+            tvSalarioNeto.text = "Salario neto: $%.2f".format(salarioNeto)
+        }
+
         btnRegresarSalario.setOnClickListener {
             finish()
+        }
+
+    }
+    private fun calcularRenta(salarioGravable: Double): Double {
+
+        return when {
+            salarioGravable <= 472.00 -> {
+                0.0
+            }
+
+            salarioGravable <= 895.24 -> {
+                (salarioGravable - 472.00) * 0.10
+            }
+
+            salarioGravable <= 2038.10 -> {
+                42.32 + (salarioGravable - 895.24) * 0.20
+            }
+
+            else -> {
+                270.89 + (salarioGravable - 2038.10) * 0.30
+            }
         }
     }
 }
