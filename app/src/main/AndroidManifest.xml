@@ -16,6 +16,7 @@
 
         <activity android:name=".SalarioActivity" />
         <activity android:name=".PromedioActivity" />
+        <activity android:name=".CalculadoraActivity" />
 
         <activity
             android:name=".MainActivity"

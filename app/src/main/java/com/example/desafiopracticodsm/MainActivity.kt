@@ -28,6 +28,13 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnEjercicio3 = findViewById<Button>(R.id.btnEjercicio3)
+
+        btnEjercicio3.setOnClickListener {
+            val intent = Intent(this, CalculadoraActivity::class.java)
+            startActivity(intent)
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
