@@ -21,4 +21,6 @@
     <string name="regresar_menu">Regresar al menú</string>
     <string name="error_campo_vacio">Este campo es obligatorio</string>
     <string name="error_nota">La nota debe estar entre 0 y 10</string>
+    <string name="resultado_promedio_valor">Promedio final: %.2f</string>
+
 </resources>

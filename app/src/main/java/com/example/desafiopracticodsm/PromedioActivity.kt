@@ -22,6 +22,50 @@ class PromedioActivity : AppCompatActivity() {
         val btnCalcular = findViewById<Button>(R.id.btnCalcularPromedio)
         val tvResultado = findViewById<TextView>(R.id.tvResultadoPromedio)
         val btnRegresar = findViewById<Button>(R.id.btnRegresarMenu)
+
+        btnCalcular.setOnClickListener {
+
+            val nombre = etNombre.text.toString().trim()
+
+            if (nombre.isEmpty()) {
+                etNombre.error = getString(R.string.error_campo_vacio)
+                return@setOnClickListener
+            }
+
+            val notasValidas =
+                validarNota(etNota1) &&
+                        validarNota(etNota2) &&
+                        validarNota(etNota3) &&
+                        validarNota(etNota4) &&
+                        validarNota(etNota5)
+
+            if (!notasValidas) {
+                return@setOnClickListener
+            }
+
+            val nota1 = etNota1.text.toString().toDouble()
+            val nota2 = etNota2.text.toString().toDouble()
+            val nota3 = etNota3.text.toString().toDouble()
+            val nota4 = etNota4.text.toString().toDouble()
+            val nota5 = etNota5.text.toString().toDouble()
+
+            val promedio = calcularPromedio(
+                nota1,
+                nota2,
+                nota3,
+                nota4,
+                nota5
+            )
+
+            tvResultado.text = getString(
+                R.string.resultado_promedio_valor,
+                promedio
+            )
+        }
+
+        btnRegresar.setOnClickListener {
+            finish()
+        }
     }
 
     private fun validarNota(editText: EditText): Boolean {
@@ -40,5 +84,20 @@ class PromedioActivity : AppCompatActivity() {
         }
 
         return true
+    }
+
+    private fun calcularPromedio(
+        nota1: Double,
+        nota2: Double,
+        nota3: Double,
+        nota4: Double,
+        nota5: Double
+    ): Double {
+
+        return (nota1 * 0.10) +
+                (nota2 * 0.15) +
+                (nota3 * 0.20) +
+                (nota4 * 0.25) +
+                (nota5 * 0.30)
     }
 }
