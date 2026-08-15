@@ -17,10 +17,11 @@
     <string name="nota_4">Nota 4 (25%%)</string>
     <string name="nota_5">Nota 5 (30%%)</string>
     <string name="calcular_promedio">Calcular promedio</string>
-    <string name="resultado_promedio">Resultado: </string>
     <string name="regresar_menu">Regresar al menú</string>
     <string name="error_campo_vacio">Este campo es obligatorio</string>
     <string name="error_nota">La nota debe estar entre 0 y 10</string>
-    <string name="resultado_promedio_valor">Promedio final: %.2f</string>
+    <string name="estado_aprobado">Aprobado</string>
+    <string name="estado_reprobado">Reprobado</string>
+    <string name="resultado_promedio">Estudiante: %1$s\nPromedio final: %2$s\nEstado: %3$s</string>
 
 </resources>

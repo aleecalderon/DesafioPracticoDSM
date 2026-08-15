@@ -1,5 +1,6 @@
 package com.example.desafiopracticodsm
 
+import java.text.DecimalFormat
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -57,9 +58,20 @@ class PromedioActivity : AppCompatActivity() {
                 nota5
             )
 
+            val formato = DecimalFormat("0.00")
+            val promedioFormateado = formato.format(promedio)
+
+            val estado = if (promedio >= 6.0) {
+                getString(R.string.estado_aprobado)
+            } else {
+                getString(R.string.estado_reprobado)
+            }
+
             tvResultado.text = getString(
-                R.string.resultado_promedio_valor,
-                promedio
+                R.string.resultado_promedio,
+                nombre,
+                promedioFormateado,
+                estado
             )
         }
 
