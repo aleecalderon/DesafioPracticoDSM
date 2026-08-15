@@ -26,5 +26,15 @@
     <string name="canal_resultado_nombre">Resultado del promedio</string>
     <string name="notificacion_titulo">Resultado del estudiante</string>
     <string name="notificacion_contenido">Promedio: %1$s - Estado: %2$s</string>
+    <string name="titulo_salario">Descuentos al Salario</string>
+    <string name="nombre_empleado">Nombre del empleado</string>
+    <string name="salario_base">Salario base</string>
+    <string name="calcular_salario">Calcular salario</string>
+    <string name="salario_bruto">Salario bruto</string>
+    <string name="descuento_afp">AFP (7.25%)</string>
+    <string name="descuento_isss">ISSS (3%)</string>
+    <string name="descuento_renta">Renta</string>
+    <string name="salario_neto">Salario neto</string>
+    <string name="error_salario">El salario debe ser mayor que cero</string>
 
 </resources>

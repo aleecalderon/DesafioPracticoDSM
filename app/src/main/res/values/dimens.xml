@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margin_screen">24dp</dimen>
+    <dimen name="margin_field">12dp</dimen>
+    <dimen name="padding_button">12dp</dimen>
+</resources>
