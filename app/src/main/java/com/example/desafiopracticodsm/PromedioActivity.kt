@@ -1,5 +1,13 @@
 package com.example.desafiopracticodsm
 
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import java.text.DecimalFormat
 import android.widget.Button
 import android.widget.EditText
@@ -73,6 +81,8 @@ class PromedioActivity : AppCompatActivity() {
                 promedioFormateado,
                 estado
             )
+
+            mostrarNotificacion(promedioFormateado, estado)
         }
 
         btnRegresar.setOnClickListener {
@@ -111,5 +121,49 @@ class PromedioActivity : AppCompatActivity() {
                 (nota3 * 0.20) +
                 (nota4 * 0.25) +
                 (nota5 * 0.30)
+    }
+
+    private fun mostrarNotificacion(promedio: String, estado: String) {
+
+        val channelId = "resultado_promedio"
+
+        val channel = NotificationChannel(
+            channelId,
+            getString(R.string.canal_resultado_nombre),
+            NotificationManager.IMPORTANCE_DEFAULT
+        )
+
+        val notificationManager = getSystemService(NotificationManager::class.java)
+        notificationManager.createNotificationChannel(channel)
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+            ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                100
+            )
+            return
+        }
+
+        val notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(getString(R.string.notificacion_titulo))
+            .setContentText(
+                getString(
+                    R.string.notificacion_contenido,
+                    promedio,
+                    estado
+                )
+            )
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .build()
+
+        NotificationManagerCompat.from(this).notify(1, notification)
     }
 }

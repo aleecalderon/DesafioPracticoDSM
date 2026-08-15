@@ -23,5 +23,8 @@
     <string name="estado_aprobado">Aprobado</string>
     <string name="estado_reprobado">Reprobado</string>
     <string name="resultado_promedio">Estudiante: %1$s\nPromedio final: %2$s\nEstado: %3$s</string>
+    <string name="canal_resultado_nombre">Resultado del promedio</string>
+    <string name="notificacion_titulo">Resultado del estudiante</string>
+    <string name="notificacion_contenido">Promedio: %1$s - Estado: %2$s</string>
 
 </resources>
