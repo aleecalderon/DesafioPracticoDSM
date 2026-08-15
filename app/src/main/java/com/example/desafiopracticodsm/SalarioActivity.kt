@@ -52,7 +52,7 @@ class SalarioActivity : AppCompatActivity() {
             val renta = calcularRenta(salarioGravable)
             val salarioNeto = salario - afp - isss - renta
 
-            tvSalarioBruto.text = "Salario bruto: $%.2f".format(salario)
+            tvSalarioBruto.text = "Empleado: $nombre\nSalario bruto: $%.2f".format(salario)
             tvAFP.text = "AFP (7.25%%): $%.2f".format(afp)
             tvISSS.text = "ISSS (3%%): $%.2f".format(isss)
             tvRenta.text = "Renta: $%.2f".format(renta)
