@@ -26,11 +26,23 @@ class SalarioActivity : AppCompatActivity() {
 
         btnCalcularSalario.setOnClickListener {
 
+            val nombre = etNombreEmpleado.text.toString().trim()
             val salarioTexto = etSalarioBase.text.toString().trim()
+
+            if (nombre.isEmpty()) {
+                etNombreEmpleado.error = "Ingrese el nombre del empleado"
+                return@setOnClickListener
+            }
+
+            if (salarioTexto.isEmpty()) {
+                etSalarioBase.error = "Ingrese el salario"
+                return@setOnClickListener
+            }
+
             val salario = salarioTexto.toDoubleOrNull()
 
             if (salario == null || salario <= 0) {
-                tvSalarioBruto.text = "Salario inválido"
+                etSalarioBase.error = "Ingrese un salario válido"
                 return@setOnClickListener
             }
 
@@ -46,7 +58,6 @@ class SalarioActivity : AppCompatActivity() {
             tvRenta.text = "Renta: $%.2f".format(renta)
             tvSalarioNeto.text = "Salario neto: $%.2f".format(salarioNeto)
         }
-
         btnRegresarSalario.setOnClickListener {
             finish()
         }
