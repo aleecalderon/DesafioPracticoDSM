@@ -1,9 +1,22 @@
 <resources>
     <string name="app_name">DesafioPracticoDSM</string>
 
+    <!-- Menú principal -->
     <string name="titulo_desafio">Desafío Práctico</string>
     <string name="seleccionar_ejercicio">Seleccione un ejercicio</string>
     <string name="ejercicio_1">Ejercicio 1: Promedio</string>
     <string name="ejercicio_2">Ejercicio 2: Salario</string>
     <string name="ejercicio_3">Ejercicio 3: Calculadora</string>
+
+    <!-- Ejercicio 1: Promedio -->
+    <string name="titulo_promedio">Promedio del Estudiante</string>
+    <string name="nombre_estudiante">Nombre del estudiante</string>
+    <string name="nota_1">Nota 1 (10%%)</string>
+    <string name="nota_2">Nota 2 (15%%)</string>
+    <string name="nota_3">Nota 3 (20%%)</string>
+    <string name="nota_4">Nota 4 (25%%)</string>
+    <string name="nota_5">Nota 5 (30%%)</string>
+    <string name="calcular_promedio">Calcular promedio</string>
+    <string name="resultado_promedio">Resultado: </string>
+    <string name="regresar_menu">Regresar al menú</string>
 </resources>
